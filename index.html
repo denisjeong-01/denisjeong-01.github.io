@@ -201,10 +201,9 @@ function spin() {
     ticks++; delay = Math.min(delay+13, 370);
     if (ticks < maxTicks) { setTimeout(tick, delay); }
     else {
-      const f = active[Math.floor(Math.random()*active.length)];
-      document.getElementById('resultName').textContent = f.name;
-      document.getElementById('resultBadge').textContent = `${EMOJI[f.type]||''} ${f.type}`;
-      document.getElementById('resultMap').href = `https://maps.google.com/?q=${encodeURIComponent(f.name)}+서초구+서울`;
+      document.getElementById('resultName').textContent = r.name;
+      document.getElementById('resultBadge').textContent = `${EMOJI[r.type]||''} ${r.type}`;
+      document.getElementById('resultMap').href = `https://maps.google.com/?q=${encodeURIComponent(r.name)}+서초구+서울`;
       spinning = false; btn.disabled = false; btn.textContent = '다시 뽑기!';
     }
   }
